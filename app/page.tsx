@@ -1,6 +1,7 @@
-"use client";
+import { GithubContribution } from "@/components/github-contribution";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/icons";
 import PixelCanvas from "@/components/pixel-canvas";
+import { RotatingText } from "@/components/rotating-text";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
@@ -84,50 +85,11 @@ export default function Page() {
         <div className="h-6 bg-[repeating-linear-gradient(45deg,var(--color-muted),var(--color-muted)_1px,transparent_0,transparent_50%)] bg-size-[10px_10px]"></div>
         <Separator />
       </div>
+      <section id="github">
+        <div className="p-4">
+          <GithubContribution />
+        </div>
+      </section>
     </div>
   )
-}
-
-import { useEffect, useState } from "react";
-
-const words = [
-  "I eat rice.",
-  "I own a macbook.",
-  "I write some code.",
-  "and break some code.",
-  "I like rectangles.",
-  "I move pixels.",
-  "I encounter many errors.",
-  "I have 32GB of RAM.",
-  "Still loading...",
-];
-
-export function RotatingText() {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % words.length);
-    }, 2500);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="h-6 overflow-hidden">
-      <div
-        className="transition-transform duration-500 ease-in-out"
-        style={{ transform: `translateY(-${index * 24}px)` }}
-      >
-        {words.map((word) => (
-          <div
-            key={word}
-            className="h-6 flex items-center text-muted-foreground"
-          >
-            {word}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
 }
